@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ще є: помічник для Instagram-магазинів одягу</title>
+<meta name="description" content="Відповідає покупцям у Direct про наявність, розмір і ціну, збирає дані для Нової Пошти й передає вам готове замовлення.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed:wght@700;800&family=Fira+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --denim:#24457a; --denim-deep:#17305a; --thread:#f0a63c; --paper:#fff;
+  --wash:#e9eff7; --ink:#14223d; --soft:#50607d;
+  --head:"Fira Sans Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"Fira Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;font:400 1.0625rem/1.55 var(--body);color:var(--ink);background:var(--paper)}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}
+h1,h2{font-family:var(--head);font-weight:800;line-height:1;letter-spacing:-.01em;text-wrap:balance}
+h1{font-size:clamp(2.4rem,5.6vw,4.4rem)}
+h2{font-size:clamp(2.1rem,4vw,3.1rem)}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:20px}
+.button{display:inline-block;padding:15px 24px;border-radius:6px;background:var(--thread);color:var(--ink);
+  font-weight:700;text-decoration:none}
+.button:hover{background:#ffba57}
+:focus-visible{outline:3px solid var(--thread);outline-offset:3px}
+
+.hero{background:var(--denim);color:#fff;padding-block:22px 76px}
+.brand{font:800 1.7rem/1 var(--head)}
+.intro{display:grid;gap:22px;margin-block:52px 48px}
+.intro p{max-width:34em;font-size:1.22rem;color:#dfe8f6}
+@media(min-width:900px){.intro{grid-template-columns:1.55fr 1fr;gap:56px;align-items:end}}
+
+.demo{display:grid;gap:44px}
+@media(min-width:820px){.demo{grid-template-columns:minmax(0,1.35fr) minmax(280px,1fr);gap:56px;align-items:start}}
+.chat{background:#fff;color:var(--ink);border-radius:14px;overflow:hidden}
+.chat-top{padding:14px 18px;border-bottom:1px solid #d6dfec;display:flex;justify-content:space-between;gap:12px}
+.chat-top span{color:var(--soft);font-size:1rem}
+.log{height:330px;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:9px;scroll-behavior:smooth}
+.log:empty::before{content:"Напишіть магазину, наче ви обираєте сукню.";color:var(--soft)}
+@media(max-width:819px){.log{height:auto;max-height:330px}.intro{margin-block:34px 30px}}
+.msg{max-width:82%;padding:9px 14px;border-radius:18px;font-size:1.05rem;line-height:1.4}
+.buyer{align-self:flex-start;background:var(--wash)}
+.shop{align-self:flex-end;background:var(--denim);color:#fff}
+.choices{padding:14px 18px 18px;border-top:1px solid #d6dfec;min-height:128px}
+.choices p{font-size:1rem;color:var(--soft);margin-bottom:9px}
+.choices div{display:flex;flex-wrap:wrap;gap:8px}
+.choices button{font:500 1.02rem/1.3 var(--body);color:var(--denim-deep);background:#fff;border:1.5px solid var(--denim);
+  border-radius:20px;padding:9px 15px;cursor:pointer;text-align:left}
+.choices button:hover{background:var(--wash)}
+
+/* бирка: єдиний «гучний» елемент сторінки */
+.tag{position:relative;background:#fff;color:var(--ink);padding:74px 26px 26px;
+  clip-path:polygon(17% 0,83% 0,100% 58px,100% 100%,0 100%,0 58px)}
+.tag::before{content:"";position:absolute;top:20px;left:50%;width:24px;height:24px;margin-left:-12px;border-radius:50%;
+  background:var(--denim);box-shadow:0 0 0 5px var(--thread)}
+.tag h2{font-size:2rem;padding-bottom:16px;border-bottom:2px dashed var(--thread)}
+.tag dl div{display:grid;grid-template-columns:7.2em 1fr;gap:10px;padding:10px 0;border-bottom:1px solid #dbe3ef}
+.tag dt{color:var(--soft)}
+.tag dd{font-weight:700;min-height:1.55em}
+.tag dd.new{animation:ink .5s ease-out}
+@keyframes ink{from{background:var(--thread)}to{background:transparent}}
+.state{margin-top:16px;min-height:3.1em;font-weight:500}
+.note{margin-top:30px;color:#dfe8f6;font-size:1rem}
+
+section{padding-block:84px}
+.split{display:grid;gap:44px}
+@media(min-width:820px){.split{grid-template-columns:1fr 1fr;gap:72px}}
+.split h2{margin-bottom:22px}
+.split li{list-style:none;padding:13px 0;border-top:1px solid #cfd9e8}
+.launch{background:var(--wash)}
+.launch ol{margin-top:36px;padding-left:0;counter-reset:s;display:grid;gap:30px}
+@media(min-width:820px){.launch ol{grid-template-columns:repeat(3,1fr);gap:44px}}
+.launch li{list-style:none;counter-increment:s}
+.launch li::before{content:counter(s);display:block;font:800 2.6rem/1 var(--head);color:var(--denim);margin-bottom:8px}
+.price{display:grid;gap:36px}
+@media(min-width:820px){.price{grid-template-columns:1fr 1.1fr;gap:72px;align-items:start}}
+.sum{font:800 clamp(3.6rem,8vw,5.8rem)/.95 var(--head);color:var(--denim);margin:18px 0 8px}
+.price p+p{margin-top:14px}
+.price .button{margin-top:26px}
+details{border-top:1px solid #cfd9e8;padding:17px 0}
+details:last-of-type{border-bottom:1px solid #cfd9e8}
+summary{font-weight:700;cursor:pointer}
+details p{margin-top:9px;max-width:62ch}
+.questions{padding-top:0}
+.questions h2{margin-bottom:26px}
+footer{background:var(--denim-deep);color:#dfe8f6;padding-block:34px;font-size:1rem}
+footer a{color:#fff}
+@media(prefers-reduced-motion:reduce){.tag dd.new{animation:none}.log{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="brand">Ще є</div>
+    <div class="intro">
+      <h1>Відповідає покупцям у Direct, поки ви пакуєте замовлення</h1>
+      <p>Помічник для Instagram-магазинів одягу. Каже, що є в наявності, підбирає розмір за вашою таблицею і збирає дані для Нової Пошти.</p>
+    </div>
+    <div class="demo">
+      <div class="chat">
+        <div class="chat-top"><strong>Магазин-приклад</strong><span>Ви покупець</span></div>
+        <div class="log" id="log" role="log" aria-live="polite" tabindex="0" aria-label="Розмова з помічником"></div>
+        <div class="choices"><p id="hint">Оберіть, що написати:</p><div id="choices"></div></div>
+      </div>
+      <aside class="tag" aria-label="Замовлення, яке отримує магазин">
+        <h2>Це прийде вам</h2>
+        <dl>
+          <div><dt>Товар</dt><dd id="f-item"></dd></div>
+          <div><dt>Розмір</dt><dd id="f-size"></dd></div>
+          <div><dt>Колір</dt><dd id="f-color"></dd></div>
+          <div><dt>До сплати</dt><dd id="f-sum"></dd></div>
+          <div><dt>Доставка</dt><dd id="f-post"></dd></div>
+          <div><dt>Покупець</dt><dd id="f-who"></dd></div>
+        </dl>
+        <p class="state" id="state" aria-live="polite">Бирка заповниться під час розмови.</p>
+      </aside>
+    </div>
+    <p class="note">Це демонстрація з готовими відповідями. Магазин, товар і покупчиня вигадані.</p>
+  </div>
+</header>
+
+<main>
+<section>
+  <div class="wrap split">
+    <div>
+      <h2>Помічник бере на себе</h2>
+      <ul>
+        <li>Питання про наявність, ціну, колір і склад тканини</li>
+        <li>Підбір розміру за вашою розмірною сіткою</li>
+        <li>Умови доставки, обміну й повернення</li>
+        <li>Збір імені, телефону та відділення Нової Пошти</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Вам лишає</h2>
+      <ul>
+        <li>Знижки й особливі домовленості</li>
+        <li>Скарги та повернення</li>
+        <li>Питання, на які у ваших даних немає відповіді</li>
+        <li>Підтвердження замовлення й оплати</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="launch">
+  <div class="wrap">
+    <h2>Як підключимо ваш магазин</h2>
+    <ol>
+      <li>Ви надсилаєте таблицю товарів, розмірну сітку й умови доставки. Якщо таблиці немає, допоможемо скласти.</li>
+      <li>Ми налаштовуємо помічника, а ви ставите йому питання, які чуєте від покупців щодня.</li>
+      <li>Коли відповіді вас влаштовують, підключаємо Direct через офіційний вхід Meta. Пароль від Instagram не потрібен.</li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <div class="wrap price">
+    <div>
+      <h2>Набираємо 10 перших магазинів</h2>
+      <p class="sum">990 грн</p>
+      <p>за перший місяць, далі 1 490 грн на місяць. Скасувати можна будь-коли.</p>
+    </div>
+    <div>
+      <p><strong>Помічник ще в розробці.</strong> Оплата зараз бронює місце серед перших. Запускаємо до 28 лютого 2027 року.</p>
+      <p>Повернемо всю суму, якщо не запустимо вас до цієї дати або якщо за перший місяць роботи помічник вам не підійде.</p>
+      <p>У ціну входять налаштування і до 300 розмов на місяць. Якщо у вас їх більше, порахуємо окремо до оплати.</p>
+      <a class="button" data-contact href="#contact">Написати про свій магазин</a>
+    </div>
+  </div>
+</section>
+
+<section class="questions">
+  <div class="wrap">
+    <h2>Що варто знати</h2>
+    <details><summary>Що буде, якщо помічник помилиться в ціні чи наявності?</summary><p>Він відповідає лише за вашою таблицею, а замовлення підтверджуєте ви. Якщо даних немає, передає розмову вам. Помилки все одно можливі, тому перед запуском ми разом перевіряємо відповіді.</p></details>
+    <details><summary>Чи знатимуть покупці, що пишуть не людині?</summary><p>Так. На початку розмови помічник каже, що він автоматичний. Покупець може будь-коли попросити людину.</p></details>
+    <details><summary>Чи пише він першим?</summary><p>Ні. Він відповідає тим, хто написав вам. Масових розсилок не робимо.</p></details>
+    <details><summary>Які дані покупців ви зберігаєте?</summary><p>Розмову та дані замовлення: ім'я, телефон, відділення. Вони потрібні, щоб передати замовлення вам. На вашу вимогу видаляємо їх.</p></details>
+  </div>
+</section>
+</main>
+
+<footer id="contact"><div class="wrap">Ще є. Питання й підключення: <a data-contact href="#contact" id="contact-text">контакт буде тут</a></div></footer>
+
+<script>
+/* Контакт для кнопки й підвалу */
+const CONTACT_URL = "https://t.me/dbushchuk";
+const CONTACT_LABEL = "Telegram @dbushchuk";
+
+if (CONTACT_URL) {
+  document.querySelectorAll("[data-contact]").forEach(a => a.href = CONTACT_URL);
+  document.getElementById("contact-text").textContent = CONTACT_LABEL || CONTACT_URL;
+}
+
+const $ = id => document.getElementById(id);
+const FIELDS = ["item","size","color","sum","post","who"];
+let order, asked;
+
+const discount = back => ({
+  say:"А знижка буде?",
+  reply:["Про знижки вирішує власниця. Я передав їй ваше питання, вона відповість тут. Поки можемо продовжити."],
+  state:"Потрібна ваша відповідь: покупчиня питає про знижку.",
+  once:"discount", next:back
+});
+const STEPS = {
+  start:() => [
+    {say:"Вітаю! Сукня «Леся» ще є в S?",
+     reply:["Добрий день! Я автоматичний помічник магазину.","Так, «Леся» в S є, чорна й оливкова. Ціна 1 850 грн. Який колір вам більше подобається?"],
+     set:{item:"Сукня «Леся»",size:"S",sum:"1 850 грн"}, next:"color"},
+    {say:"Який розмір «Лесі» брати на груди 92 см?",
+     reply:["Добрий день! Я автоматичний помічник магазину.","За нашою розмірною сіткою на 92 см підійде M. У M є чорна й оливкова, 1 850 грн. Яку обираєте?"],
+     set:{item:"Сукня «Леся»",size:"M",sum:"1 850 грн"}, next:"color"}
+  ],
+  color:() => [
+    {say:"Оливкову", reply:["Гарно. Напишіть місто, відділення Нової Пошти, ім'я і телефон, і я зберу замовлення."], set:{color:"Оливковий"}, next:"post"},
+    {say:"Чорну", reply:["Добре. Напишіть місто, відділення Нової Пошти, ім'я і телефон, і я зберу замовлення."], set:{color:"Чорний"}, next:"post"},
+    discount("color")
+  ],
+  post:() => [
+    {say:"Львів, відділення 12. Олена, 067 000 00 00",
+     reply:["Дякую, Олено! Записав: «Леся», розмір "+order.size+", Львів, відділення 12. Магазин підтвердить замовлення й надішле реквізити."],
+     set:{post:"Львів, НП № 12",who:"Олена, 067 000 00 00"},
+     state:"Готово. Лишилося підтвердити замовлення.", next:"end"},
+    discount("post")
+  ],
+  end:() => []
+};
+
+function bubble(text, who){
+  const d = document.createElement("div");
+  d.className = "msg " + who; d.textContent = text;
+  $("log").append(d); $("log").scrollTop = $("log").scrollHeight;
+}
+function button(text, fn){
+  const b = document.createElement("button");
+  b.type = "button"; b.textContent = text; b.onclick = fn; $("choices").append(b); return b;
+}
+function show(step, focus){
+  $("choices").replaceChildren();
+  const list = STEPS[step]().filter(o => !(o.once && asked[o.once]));
+  if (!list.length){
+    $("hint").textContent = "Замовлення зібране.";
+    button("Почати спочатку", () => reset(true));
+  } else {
+    $("hint").textContent = "Оберіть, що написати:";
+    list.forEach(o => button(o.say, () => choose(o)));
+  }
+  if (focus) $("choices").firstChild.focus({preventScroll:true});
+}
+function choose(o){
+  $("choices").replaceChildren(); $("hint").textContent = "Помічник відповідає…";
+  if (o.once) asked[o.once] = true;
+  bubble(o.say, "buyer");
+  o.reply.forEach((t,i) => setTimeout(() => bubble(t,"shop"), 550 + i*650));
+  setTimeout(() => {
+    Object.entries(o.set || {}).forEach(([k,v]) => {
+      order[k] = v; const el = $("f-"+k); el.textContent = v;
+      el.classList.remove("new"); void el.offsetWidth; el.classList.add("new");
+    });
+    if (o.state) $("state").textContent = o.state;
+    else if (o.set) $("state").textContent = "Збираємо замовлення.";
+    show(o.next, true);
+  }, 600 + o.reply.length*650);
+}
+function reset(focus){
+  order = {}; asked = {}; $("log").replaceChildren();
+  FIELDS.forEach(k => $("f-"+k).textContent = "");
+  $("state").textContent = "Бирка заповниться під час розмови.";
+  show("start", focus);
+}
+reset(false);
+</script>
+</body>
+</html>
